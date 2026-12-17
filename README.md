@@ -1,4 +1,4 @@
-# Manager context system
+# mstack
 
 Agent instructions and a Notion setup for running an engineering org with AI agents.
 
