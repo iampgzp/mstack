@@ -10,14 +10,14 @@ Engineers have git: a full record of decisions made as code. A manager's output 
 
 1. **Context Layer (Notion):** Meeting notes (transcribed), Messages (Slack synced nightly), Documents.
 2. **Action Layer ([Capture Agent](capture-agent.md)):** Reads the Context Layer every night to add and close **Tasks**, **Delegations** and **Decisions**, preps tomorrow's meetings, and updates the shared rulebooks from your corrections.
-3. **Acting & Drafting ([Manager Agent](manager-agent.md)):** Reads the Action Layer to run your morning brief, propose **options with pros and cons**, draft **meeting agenda points, Slack messages and Notion strategy docs** in your voice, filter inbox noise, and run a blind shadow trial.
+3. **Acting & Drafting ([Manager Agent](manager-agent.md)):** Reads the Action Layer to run your morning brief, propose **options with pros and cons**, draft **meeting agenda points, Slack messages and Notion strategy docs** in your voice, filter inbox noise, and run weekly decision reviews.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | [capture-agent.md](capture-agent.md) | Full instructions, hub schema, rulebooks and all routines for **Capture Agent** |
-| [manager-agent.md](manager-agent.md) | Full instructions, principles, shadow-trial method and all routines for **Manager Agent** |
+| [manager-agent.md](manager-agent.md) | Full instructions, principles and all routines for **Manager Agent** |
 | [LICENSE](LICENSE) | MIT license |
 
 ## Quick start

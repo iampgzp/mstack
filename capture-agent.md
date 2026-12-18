@@ -99,13 +99,11 @@ These rules apply to every run and every reply:
 | 3 | Nightly meeting notes + prep | Daily, ~7:00 PM | Active | Creates tomorrow's meeting notes and attaches open prep items |
 | 4 | Hourly PR sync | Hourly, weekdays 8 AM–7 PM | Active | Watermark-based incremental PR sync from main repo to Notion |
 | 5 | PR reviews + dashboards sync | Hourly, weekdays 8 AM–8 PM | Active | Syncs PR reviews/requests and refreshes team merge & review-time dashboards |
-| 6 | Weekly engineering stats compute | Thursdays, ~8:45 AM | Active | Computes team-level weekly merge/review stats, renders chart, writes hand-off file for Manager Agent |
-| 7 | Projects goal date sync | Weekdays, ~8:15 AM | Active | Syncs project timeline end dates to Goal date; flags in-progress projects missing a timeline |
-| 8 | Projects daily stage sweep | Weekdays, ~7:45 AM | Active | Archives stale projects (3+ months untouched) with undo file and safety cap |
-| 9 | Projects PRD / key doc fill | Weekdays, ~4:00 PM | Active | Links a project's PRD/key doc only when exactly one doc clearly matches |
-| 10 | Morning task brief | Weekdays, ~9:00 AM | Paused here | Moved to **Manager Agent** |
-| 11 | Slack reply shadow trial | Hourly, weekdays 9 AM–7 PM | Paused here | Moved to **Manager Agent** |
-| 12 | Sync meeting-note completions to tasks | Weekdays, ~6:00 PM | Paused | Replaced by Part 4 of Nightly task sync |
+| 6 | Projects goal date sync | Weekdays, ~8:15 AM | Active | Syncs project timeline end dates to Goal date; flags in-progress projects missing a timeline |
+| 7 | Projects daily stage sweep | Weekdays, ~7:45 AM | Active | Archives stale projects (3+ months untouched) with undo file and safety cap |
+| 8 | Projects PRD / key doc fill | Weekdays, ~4:00 PM | Active | Links a project's PRD/key doc only when exactly one doc clearly matches |
+| 9 | Morning task brief | Weekdays, ~9:00 AM | Paused here | Moved to **Manager Agent** |
+| 10 | Sync meeting-note completions to tasks | Weekdays, ~6:00 PM | Paused | Replaced by Part 4 of Nightly task sync |
 
 ---
 
@@ -285,21 +283,19 @@ items for that meeting, and any rows closed or merged.
 
 ---
 
-### Routines 4–9: Data & dashboard routines (Active, summaries)
+### Routines 4–8: Data & dashboard routines (Active, summaries)
 
 These keep the underlying engineering artifacts fresh so completion checks and dashboards stay accurate. Ground rules: never delete rows, write an undo file before bulk edits, never edit shared databases without owner OK, and stay silent on success.
 
 4. **Hourly PR sync** *(Hourly, weekdays 8 AM–7 PM)*: Copies pull requests from the main product repo into a Notion PR database keyed by PR number using watermark-based incremental upserts (list PRs by updated time, descending, upsert, write new UTC ISO watermark on success). Silent unless it fails twice in a row or auth fails.
 5. **PR reviews + dashboards sync** *(Hourly, weekdays 8 AM–8 PM)*: Copies reviews and review-request events into Notion tables and refreshes team-level merges and review-times dashboards. Leaves API quota headroom for the PR sync. Silent on success.
-6. **Weekly engineering stats compute** *(Thursdays, ~8:45 AM)*: Uses a fixed 7-day weekday-to-weekday window. Computes **team-level totals only** (merged PRs, week-over-week change, coding-agent PR share, median time to first review and merge). Renders one combined chart image, updates a Notion page, and writes a `READY.json` hand-off file for **Manager Agent** to draft the weekly post. No per-person numbers or rankings.
-7. **Projects goal date sync** *(Weekdays, ~8:15 AM)*: Copies each project's timeline end date into its Goal date (useful when views can only sort a date range by its start). Flags in-progress projects with no timeline. Changes nothing else; notes old values.
-8. **Projects daily stage sweep** *(Weekdays, ~7:45 AM)*: Archives projects not edited in 3+ months unless Stage is Backlog, Shipped, Done or Canceled. If all subprojects are finished/Backlog, archives Backlog subprojects then the parent (fetches full subproject list directly). Writes an undo file first (page ID, title, link, previous Stage). Holds off and asks for approval if more than 25 rows would change.
-9. **Projects PRD / key doc fill** *(Weekdays, ~4:00 PM)*: Links a project's PRD or key doc only when exactly one doc clearly matches. Never guesses.
+6. **Projects goal date sync** *(Weekdays, ~8:15 AM)*: Copies each project's timeline end date into its Goal date (useful when views can only sort a date range by its start). Flags in-progress projects with no timeline. Changes nothing else; notes old values.
+7. **Projects daily stage sweep** *(Weekdays, ~7:45 AM)*: Archives projects not edited in 3+ months unless Stage is Backlog, Shipped, Done or Canceled. If all subprojects are finished/Backlog, archives Backlog subprojects then the parent (fetches full subproject list directly). Writes an undo file first (page ID, title, link, previous Stage). Holds off and asks for approval if more than 25 rows would change.
+8. **Projects PRD / key doc fill** *(Weekdays, ~4:00 PM)*: Links a project's PRD or key doc only when exactly one doc clearly matches. Never guesses.
 
 ---
 
-### Routines 10–12: Paused / moved routines
+### Routines 9–10: Paused / moved routines
 
-10. **Morning task brief** *(Weekdays, ~9:00 AM: paused here)*: Moved to **Manager Agent**.
-11. **Slack reply shadow trial** *(Hourly, weekdays 9 AM–7 PM: paused here)*: Moved to **Manager Agent**.
-12. **Sync meeting-note completions to tasks** *(Weekdays, ~6:00 PM: paused)*: Replaced by Part 4 of the Nightly task sync.
+9. **Morning task brief** *(Weekdays, ~9:00 AM: paused here)*: Moved to **Manager Agent**.
+10. **Sync meeting-note completions to tasks** *(Weekdays, ~6:00 PM: paused)*: Replaced by Part 4 of the Nightly task sync.

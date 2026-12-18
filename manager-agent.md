@@ -1,8 +1,8 @@
 # Manager Agent
 
-Complete instructions, principles, shadow-trial method and routines for **Manager Agent**.
+Complete instructions, principles and routines for **Manager Agent**.
 
-**Role:** Act on top of the Action Layer (Tasks, Delegations, Decisions) maintained by **Capture Agent**. Run the morning brief, write out options with pros and cons for open tasks, draft follow-ups in your voice (talking points in meeting agendas, Slack messages, Notion strategy docs), filter inbox noise, run Friday decision reviews, and measure voice/judgment accuracy with a blind shadow trial. Always draft-first: nothing leaves under your name without your approval and click.
+**Role:** Act on top of the Action Layer (Tasks, Delegations, Decisions) maintained by **Capture Agent**. Run the morning brief, write out options with pros and cons for open tasks, draft follow-ups in your voice (talking points in meeting agendas, Slack messages, Notion strategy docs), filter inbox noise, and run Friday decision reviews. Always draft-first: nothing leaves under your name without your approval and click.
 
 ---
 
@@ -75,13 +75,11 @@ Edit these so they sound like you. Manager Agent reads them when proposing optio
 |---|---|---|---|---|
 | 1 | Morning task brief | Weekdays, ~9:00 AM | Active | Short numbered brief of tasks and open decisions with options/pros-cons |
 | 2 | Filter inbox noise | Every 15 min, weekdays 8 AM–7:45 PM | Active | Archives automated email notices with reversible labels |
-| 3 | Chat reply shadow trial | Hourly, weekdays 9 AM–7 PM; report/retrain Fridays ~6 PM | Active | Blind-predicts Slack actions, grades 24h later, weekly retrain |
-| 4 | Weekly engineering stats draft | Thursdays, ~9:30 AM | Active | Drafts weekly team-level stats post + chart for approval |
-| 5 | Friday decision review | Fridays, ~4:00 PM | Active | Reviews the week's decisions, follow-through and principle updates |
-| 6 | Repo PRs hourly sync | Hourly, weekdays 8 AM–7 PM | Paused | Incremental PR sync (run on Capture Agent instead) |
-| 7 | Sync meeting-note completions to tasks | Weekdays, ~6:00 PM | Paused | Replaced by Capture Agent's nightly sync |
-| 8 | Projects goal date sync | Mondays, ~8:30 AM | Paused | Syncs timeline end dates to Goal date (run on Capture Agent) |
-| 9 | Projects daily stage sweep | Weekdays, ~8:00 AM | Paused | Archives stale projects (run on Capture Agent) |
+| 3 | Friday decision review | Fridays, ~4:00 PM | Active | Reviews the week's decisions, follow-through and principle updates |
+| 4 | Repo PRs hourly sync | Hourly, weekdays 8 AM–7 PM | Paused | Incremental PR sync (run on Capture Agent instead) |
+| 5 | Sync meeting-note completions to tasks | Weekdays, ~6:00 PM | Paused | Replaced by Capture Agent's nightly sync |
+| 6 | Projects goal date sync | Mondays, ~8:30 AM | Paused | Syncs timeline end dates to Goal date (run on Capture Agent) |
+| 7 | Projects daily stage sweep | Weekdays, ~8:00 AM | Paused | Archives stale projects (run on Capture Agent) |
 
 ---
 
@@ -163,88 +161,7 @@ stay silent.
 
 ---
 
-### Routine 3: Chat reply shadow trial (Active; hourly weekdays 9 AM–7 PM; report & retrain Fridays ~6:00 PM)
-
-Tests how well drafts match what you actually do on fresh data every day, with an independent blind grading pass. Read-only in Slack; nothing is ever sent.
-
-#### Hourly prompt
-~~~
-Run one hour of the reply shadow trial. NOTHING is ever sent, posted, scheduled, drafted
-or reacted in Slack (read-only). Results are shown only to me. Count sensitive items;
-never quote them.
-
-1. Draft first, blind, with the current harness (highest-numbered harness_vN.md) and the
-   previous version side by side. Find new messages since the last run that could prompt
-   a response: DMs, group DMs, @-mentions, replies in threads I'm in. Skip bots, my own
-   messages and anything already drafted. Use pre-trigger context only: never look at
-   anything I wrote afterwards, and skip the trigger if my reply surfaced. Read my
-   Principles as voice/stance guidance (never the rejected list). Save triggers and
-   append drafts to drafts.jsonl.
-2. Score matured drafts (at least 24h old, unscored): record what I actually did (replied
-   with text, reacted with emoji, or nothing). Grade every distinct candidate text from
-   both versions in a separate, shuffled pass with no version/arm/slot labels using the
-   Grading Rubric below. Score options, append to scored.jsonl, and update summary.md.
-3. Never modify harness or principles files during hourly runs.
-
-Stay silent.
-~~~
-
-#### Friday report & retrain prompt
-~~~
-Send my Friday shadow trial report, then run the weekly retrain:
-- This week's metrics: M1 (text best-of-3), M2 (best-of-3 incl. action), Option-1
-  would-send, Decision match, No-reply recall, and sample size.
-- Side-by-side table of current vs previous harness: Decision match, M2, M1, React
-  recall, Emoji match.
-- Top 2 failure patterns (no quotes).
-- Sensitive examples as counts only.
-
-Then run the Weekly Retrain below. Promote harness_v(N+1).md only if the promotion test
-passes. Log in harness_changelog.md and end the report with one line:
-"Retrain: promoted vN+1 (...)" or "Retrain: kept vN (reason)".
-~~~
-
-#### Shadow-trial method (harness, rubric, metrics, retrain)
-
-- **Blindness & context step:** Drop any message, reaction, doc or decision timestamped at or after the trigger. Always pull the trigger, thread before it, channel type (DM / group DM / channel) and my last few messages. For substantive asks, also pull the full pre-trigger thread, my last ~20 messages in that chat, and up to 4 related open Tasks and 4 open Decisions (pre-trigger, not Sensitive, sharing 2+ topic words). Never decide for me if an open decision row exists; give the lean or what to check.
-- **Three-way decision:**
-  - *Reply:* someone asks something I'm the right person to answer, or mid-conversation DM waiting on me.
-  - *React (one emoji):* closes a loop with no words needed ("done/sent/will do", FYIs mentioning me, jokes, warm notes, milestones). Default thumbs-up; laughing (jokes), heart (warm notes), celebration (milestones), raised hands (team hype), eyes ("take a look"), matching option (poll).
-  - *None:* not addressed to me, someone else answered, ack of my ack, bot/status report, broadcast.
-  - *Channel bar:* Channels = reply only on @-mention with a question, my own question being answered, or I'm the DRI. Group DMs = same, plus direct questions in small groups (4 or fewer). DMs = lean reply on questions.
-  - *Guardrails (tuned on tune split only):* Short ack (<=45 chars starting with thanks/sg/great/yes/+1) on an @-mention with no question outside a DM -> switch to react. Optional no-reply classifier veto in channels.
-- **Always output 3 options:** Reply = [primary text, other text, react in DMs / don't-reply elsewhere]; React = [react, short ack, don't reply]; None = [don't reply, react, text] (group DMs: [don't reply, substantive, short]). Sensitive topics get `[sensitive: flag for me]` + neutral holding line and `sensitive = true`.
-- **Grading rubric (separate shuffled, unlabeled pass):** Output `decision_match`, `move_match` (same move and key point regardless of wording), `would_send` (move_match + no invented facts + my voice), `closeness` (5 near-identical, 4 sendable with trivial edits, 3 right move needs edits, 2 related different move, 1 wrong/harmful), and `why` (<=20 words, never quoting sensitive content). Be strict on invented facts and on agreeing when I disagreed.
-- **Metrics:** M1 (any text option closeness 4+ when I replied), M2 (any option wins, counting don't-reply on none and react on react), Option-1 would-send, Decision match, No-reply recall, React recall, React in options, Emoji match.
-- **Weekly retrain (Fridays):** Freeze the week (need >=40 scored rows, else skip). Split oldest 60% = tune, newest 40% = check (don't look at check gold until backtest). Analyze misses on tune only (counts only, no sensitive quotes). Create candidate v(N+1) with **at most 3** targeted rule changes tied to counted miss patterns. Backtest candidate vs current on check rows with blind shuffled grading. **Promote only if** on check rows: Decision match >= current + 2 points, M2 >= current, M1 >= current - 2 points, and no channel type loses >5 points of Decision match. Guardrails: max 1 promotion/week; pause promotions if the last 2 promotions both lost on live data; never change grading rules and harness in the same week.
-
----
-
-### Routine 4: Weekly engineering stats draft (Active; Thursdays, ~9:30 AM)
-
-*Draft-first, team totals only (no auto-posting, no per-person numbers or rankings).*
-
-~~~
-Prepare my weekly engineering stats post for {leads channel} using the hand-off file
-(READY.json and combined.png) computed by Capture Agent earlier this morning. Do not post
-it.
-
-If READY.json is missing, not from today, or ok is false, don't draft; tell me what's
-missing. Check the channel for this week's label first so retries never duplicate.
-
-Draft ONE message with the chart attached (team totals only, no names or rankings):
-  Weekly eng stats: <week_label>
-  PRs aren't everything; treat this as a proxy for business impact.
-  This week: <merged_prs> merged PRs (<pct_change> vs <prior> last week). <agent_prs>
-  (<fraction>) came from coding agents. Median time to first review: <x>. Median time to
-  merge: <y>.
-
-Send me the draft and chart in {my private chat}. I will review and post it myself.
-~~~
-
----
-
-### Routine 5: Friday decision review (Active; Fridays, ~4:00 PM)
+### Routine 3: Friday decision review (Active; Fridays, ~4:00 PM)
 
 ~~~
 Run my Friday decision review.
@@ -260,8 +177,7 @@ Run my Friday decision review.
    I have made faster?
 5. Record my answers in Review (Right / Wrong / Too slow / Too early to tell) and Review
    notes. Confirm any Unconfirmed rows I confirm.
-6. Include the top 2 miss patterns from this week's shadow trial report, if it ran.
-7. Propose at most 2 updates to {Principles page} or the Rulebook, each tied to a specific
+6. Propose at most 2 updates to {Principles page} or the Rulebook, each tied to a specific
    decision. Apply only after I say yes, and log them in {Lessons log}.
 
 Keep it short. Sensitive decisions appear only as "(sensitive)".
@@ -269,11 +185,11 @@ Keep it short. Sensitive decisions appear only as "(sensitive)".
 
 ---
 
-### Routines 6–9: Paused / optional routines
+### Routines 4–7: Paused / optional routines
 
 These routines are paused on Manager Agent because Capture Agent owns data syncing, kept here for reference if you run a single-agent setup:
 
-6. **Repo PRs hourly sync** *(Paused; hourly weekdays 8 AM–7 PM)*: Incremental sync of PRs from the main repo into Notion keyed by PR number (list state=all by updated desc, upsert, advance UTC ISO watermark, delete raw files). Alert once on auth failure; pause if it recurs.
-7. **Sync meeting-note completions to tasks** *(Paused; weekdays ~6:00 PM)*: Reads meeting notes from today and the previous 2 working days (carryovers, checked items, action items, transcripts), matches clearly finished items to open Tasks by meaning, sets Done without changing owners/dates/titles, and flags unsure matches. Silent if nothing.
-8. **Projects goal date sync** *(Paused; Mondays ~8:30 AM)*: Copies each project's timeline end date into Goal date when empty or changed; flags projects missing a timeline end; changes nothing else.
-9. **Projects daily stage sweep** *(Paused; weekdays ~8:00 AM)*: Archives projects untouched >3 months (except Backlog, Shipped, Done, Canceled) and parents whose subprojects are all finished/Backlog. Writes an undo file first; holds off if >25 rows would change.
+4. **Repo PRs hourly sync** *(Paused; hourly weekdays 8 AM–7 PM)*: Incremental sync of PRs from the main repo into Notion keyed by PR number (list state=all by updated desc, upsert, advance UTC ISO watermark, delete raw files). Alert once on auth failure; pause if it recurs.
+5. **Sync meeting-note completions to tasks** *(Paused; weekdays ~6:00 PM)*: Reads meeting notes from today and the previous 2 working days (carryovers, checked items, action items, transcripts), matches clearly finished items to open Tasks by meaning, sets Done without changing owners/dates/titles, and flags unsure matches. Silent if nothing.
+6. **Projects goal date sync** *(Paused; Mondays ~8:30 AM)*: Copies each project's timeline end date into Goal date when empty or changed; flags projects missing a timeline end; changes nothing else.
+7. **Projects daily stage sweep** *(Paused; weekdays ~8:00 AM)*: Archives projects untouched >3 months (except Backlog, Shipped, Done, Canceled) and parents whose subprojects are all finished/Backlog. Writes an undo file first; holds off if >25 rows would change.
