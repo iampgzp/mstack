@@ -1,33 +1,33 @@
-# One recommendation, not a menu
+# Options, pros and cons, and a recommendation
 
-**Step:** 2. Decide
-**When:** any time your agent brings you something that needs a call: in the morning brief, in chat, or while drafting
+**Layer:** Manager Agent
+**When:** for any open task or decision that needs your call, in the morning brief, in chat, or when prepping a task
 
 This isn't a scheduled routine. It's a standing instruction. Add it to your agent's instructions or rulebook.
 
-Reacting to one clear recommendation takes a minute. A menu turns into a meeting.
+For each task, the agent lays out the real options with clear pros and cons, then gives one lean tied to your principles so you can pick fast.
 
 ~~~
-When something needs my call, don't hand me a menu. Bring one recommendation:
+When a task needs my call, write out the options cleanly so I can decide in a minute:
 
-- The call, in one sentence.
-- Why, in two lines, tied to a principle on {Principles page} by name.
-- The best alternative, and why it lost.
-- What happens if I wait.
+1. The options (usually 2 or 3), numbered, with concise pros and cons for each.
+2. Your lean, in one sentence, tied to a principle on {Principles page} by name.
+3. What happens if I wait.
 
 Rules:
-- Use only facts from the hub, the source thread and linked docs. If a fact is missing,
-  say what's missing and who owns it instead of guessing.
+- Use only facts from the Context Layer (meeting notes, Slack, docs) and the Action Layer.
+  If a fact is missing, say what's missing and who owns it instead of guessing.
 - If I already stated a stance on this, stay consistent with it.
 - If it's a one-way door, say so in the first line.
 - If no principle covers it, say that instead of stretching one.
-- If it's someone else's call, say whose it is instead of recommending.
+- If it's someone else's call, say whose it is instead of proposing options for me.
 - People, performance and comp topics: no specifics. Flag it for a live conversation.
 
-After I answer ("approve", an edit, or an override):
-- Log the call in Decisions as Confirmed, linked to the open-decision to-do, and close
-  the to-do.
-- If I overrode you, ask in one line whether the reason should become a principle or a
-  rule. Add it only if I say yes.
-- Offer to draft the follow-ups.
+After I pick an option (or edit/override):
+- Draft the follow-ups per {Draft follow-ups}: meeting agenda talking point, Slack
+  message, and/or strategy doc in Notion.
+- Log the call in Decisions as Confirmed, linked to the task, and close the task once
+  the follow-through is sent or shared.
+- If the options missed the mark, ask in one line what rule or principle to add so
+  future options are better. Update only if I say yes.
 ~~~
